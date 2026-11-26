@@ -10,21 +10,7 @@ comments: false
 <script async src="https://badge.dimensions.ai/badge.js" charset="utf-8"></script>
 
 
-
-## In progress
-
-<div class="pub">
-<div data-badge-popover="right" data-badge-type="donut" data-doi="" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
-<div class="__dimensions_badge_embed__" data-doi="" data-style="small_circle" style="float: right;"></div>
-    <h3><a href="" target="_new">VEuPathDB: 2026 update on data, tools and infrastructure for eukaryotic pathogens, vectors and hosts.</a></h3>
-    <span class="pub-authors">Aurrecoechea C, Basenko E, Beiting DP, Boehme U, Brestelli J, Brown S, Crouch K, Demko R, Douherty R, Elliott L, Fisher S, Gajria B, Harb O, Harper E, Helb D, Hu S, Jones A, Kissinger J, Kittur N, Li W, Ludwig A, Mccabe A, McDowell MA, Mesdaghi S, Muharram A, Muzemil S, Mural M, Redmond F, Rigden DJ, Roos D, Spruill D, Tzvetkov J, Winkelman M</span>
-    <span class="pub-journal"><i><b>  </b></i></span>
-    <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank">PDF</a> | </span>
-</div>
-
-
-
-## Preprints
+## Coming soon
 
 <div class="pub">
 <div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.64898/2026.07.02.26356561" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
@@ -35,8 +21,45 @@ comments: false
     <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank">PDF</a> | </span>
 </div>
 
+<div class="pub">
+<div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.1101/2025.04.01.646690 " data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
+<div class="__dimensions_badge_embed__" data-doi="10.1101/2025.04.01.646690" data-style="small_circle" style="float: right;"></div>
+    <h3><a href="" target="_new">A Wildlife Health Outbreak Response Table-top Exercise for Pandemic Preparedness Planning.</a></h3>
+    <span class="pub-authors">Ahyong V, Ayscue P, Gowen R, Spottiswoode N, Alex CE, Anis E, Beiting DP, Gibison M, Greening SE, Keatts L, Larsen RS, Miller EA, Niewinski B, Gagne RB, Tato CM, Ellis J, Murphy L </span>
+    <span class="pub-journal"><i><b>  Health Security</b></i>. Accepted</span>
+    <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank"></a> | </span>
+</div>
+
 
 ## 2026
+
+
+<div class="pub">
+<div data-badge-popover="right" data-badge-type="donut" data-doi="" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
+<div class="__dimensions_badge_embed__" data-doi="" data-style="small_circle" style="float: right;"></div>
+    <h3><a href="" target="_new">Testis somatic cell gene regulatory networks underlie dramatic feedback responses to the depletion of male germ cells.</a></h3>
+    <span class="pub-authors">Whelan EC, Swain JJ, Rotolo A, Sussman JH, Guo M, Leu AN, Smith D, Avarbock MR, Yokomizo R, Yang F, Krespen E, Beiting DP, Sasaki K, Brinster RL</span>
+    <span class="pub-journal"><i><b>. Accepted at Science Advances</b></i>. November 29 2029</span>
+    <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank">PDF</a> | </span>
+</div>
+
+<div class="pub">
+<div data-badge-popover="right" data-badge-type="donut" data-doi="" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
+<div class="__dimensions_badge_embed__" data-doi="" data-style="small_circle" style="float: right;"></div>
+    <h3><a href="" target="_new">SPTBN2 promotes an immunosuppressive tumor microenvironment and cross-resistance to anti-cancer therapies.</a></h3>
+    <span class="pub-authors">Bui QT, Basavaraja R, Dhamdhere MR, Holczbauer A, Paruzzo L, Guruprasad P, Scaglione M, Tang Y, Sun Y, Beiting DP, Nash EK, Hossein F, Spruce LA, Wang A, Tan K, Guo W, Conn CS, Fan Y, Koumenis C, Spiegelman VS, Rui H, Diehl JA, Atherton MJ, Stanger BZ, Bailis W, Ruella M, Fuchs SY</span>
+    <span class="pub-journal"><i><b>. Accepted at Cell Reports Medicine</b></i>. November 29 2029</span>
+    <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank">PDF</a> | </span>
+</div>
+
+<div class="pub">
+<div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.1093/nar/gkag1245" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
+<div class="__dimensions_badge_embed__" data-doi="10.1093/nar/gkag1245" data-style="small_circle" style="float: right;"></div>
+    <h3><a href="https://doi.org/10.1093/nar/gkag1245" target="_new">VEuPathDB: 2026 update on data, tools and infrastructure for eukaryotic pathogens, vectors and hosts.</a></h3>
+    <span class="pub-authors">Aurrecoechea C, Basenko E, Beiting DP, Boehme U, Brestelli J, Brown S, Crouch K, Demko R, Douherty R, Elliott L, Fisher S, Gajria B, Harb O, Harper E, Helb D, Hu S, Jones A, Kissinger J, Kittur N, Li W, Ludwig A, Mccabe A, McDowell MA, Mesdaghi S, Muharram A, Muzemil S, Mural M, Redmond F, Rigden DJ, Roos D, Spruill D, Tzvetkov J, Winkelman M</span>
+    <span class="pub-journal"><i><b>. Nucleic Acids Research</b></i>. Nov 23 2026</span>
+    <span style="display: inline-block; padding-bottom: 5px;"><a href="http://hostmicrobe.github.io/pubs/Abby_veupathdb_2026.pdf" target="_blank">PDF</a> | </span>
+</div>
 
 <div class="pub">
 <div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.1128/mbio.01991-26" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
@@ -77,14 +100,6 @@ comments: false
 
 ## 2025
 
-<div class="pub">
-<div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.1101/2025.04.01.646690 " data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
-<div class="__dimensions_badge_embed__" data-doi="10.1101/2025.04.01.646690" data-style="small_circle" style="float: right;"></div>
-    <h3><a href="" target="_new">A Wildlife Health Outbreak Response Table-top Exercise for Pandemic Preparedness Planning.</a></h3>
-    <span class="pub-authors">Ahyong V, Ayscue P, Gowen R, Spottiswoode N, Alex CE, Anis E, Beiting DP, Gibison M, Greening SE, Keatts L, Larsen RS, Miller EA, Niewinski B, Gagne RB, Tato CM, Ellis J, Murphy L </span>
-    <span class="pub-journal"><i><b>  Health Security</b></i>. Accepted</span>
-    <span style="display: inline-block; padding-bottom: 5px;"><a href="" target="_blank"></a> | </span>
-</div>
 
 <div class="pub">
 <div data-badge-popover="right" data-badge-type="donut" data-doi="https://doi.org/10.1016/j.celrep.2025.116315" data-hide-no-mentions="true" class="altmetric-embed" style="float: right;"></div>
