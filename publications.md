@@ -58,7 +58,7 @@ comments: false
     <h3><a href="https://doi.org/10.1093/nar/gkag1245" target="_new">VEuPathDB: 2026 update on data, tools and infrastructure for eukaryotic pathogens, vectors and hosts.</a></h3>
     <span class="pub-authors">Aurrecoechea C, Basenko E, Beiting DP, Boehme U, Brestelli J, Brown S, Crouch K, Demko R, Douherty R, Elliott L, Fisher S, Gajria B, Harb O, Harper E, Helb D, Hu S, Jones A, Kissinger J, Kittur N, Li W, Ludwig A, Mccabe A, McDowell MA, Mesdaghi S, Muharram A, Muzemil S, Mural M, Redmond F, Rigden DJ, Roos D, Spruill D, Tzvetkov J, Winkelman M</span>
     <span class="pub-journal"><i><b>. Nucleic Acids Research</b></i>. Nov 23 2026</span>
-    <span style="display: inline-block; padding-bottom: 5px;"><a href="http://hostmicrobe.github.io/pubs/Abby_veupathdb_2026.pdf" target="_blank">PDF</a> | </span>
+    <span style="display: inline-block; padding-bottom: 5px;"><a href="http://hostmicrobe.github.io/pubs/veupathdb_2026.pdf" target="_blank">PDF</a> | </span>
 </div>
 
 <div class="pub">
