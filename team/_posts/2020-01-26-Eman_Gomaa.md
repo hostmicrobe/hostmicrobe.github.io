@@ -4,7 +4,7 @@ title: Eman Gomaa
 position: Undergraduate researcher
 email: egomaa@mail.usciences.edu
 alumni: true
-currently: \"\"
+currently: ""
 ---
 
 Eman spent time in the lab when she was a senior at the University of the Sciences Philadelphia (USP), and spent the Spring semester of 2020 working in the lab on an independent study project.  Eman was new to bench research and spent her time getting acquainted with fundamental techniques in molecular microbiology.  Unfortunately, this work was cut short by the COVID19 pandemic, and Eman was accepted into a Postbac program at WashU.
