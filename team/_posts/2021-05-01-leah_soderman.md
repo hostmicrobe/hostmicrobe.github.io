@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Leah Soderman
 position: Veterinary Resident Researcher
 email: leahsod@vet.upenn.edu

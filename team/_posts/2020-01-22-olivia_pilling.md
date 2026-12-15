@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Olivia Pilling
 position: PhD Student
 email: opilling@pennmedicine.upenn.edu

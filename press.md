@@ -1,7 +1,8 @@
 ---
 layout: projects
-title: Press and outreach
+title: Press & Outreach
 show_collection: projects
+group_by_date: true
 description: >
-  A collection of our media coverage and outreach efforts
+  Media coverage, public talks, fieldwork dispatches, and community outreach from the Beiting Lab.
 ---

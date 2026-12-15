@@ -1,77 +1,81 @@
 ---
-# Copyright (c) 2018 Florian Klampfer <https://qwtel.com/>
 layout: base
 ---
 
 {% assign project = page %}
-{% assign separator = site.data.strings.separator | default:"|" %}
-{% assign nsd = site.hydejack.no_structured_data | default:site.no_structured_data %}
-{% assign proj_format = site.data.strings.date_formats.project | default:"%Y" %}
-{% assign from_to_separator = strings.from_to_separator | default:strings.resume.from_to_separator | default:"–" %}
+{% assign parent = site.pages | where: "show_collection", project.collection | first %}
 
-<article
-  id="project"
-  class="page"
-  role="article"
-  {% unless nsd %}vocab="http://schema.org/" typeof="CreativeWork" resource="#project"{% endunless %}
-  >
-  <header>
-    <h1 class="page-title" property="name">{{ project.title }}</h1>
+<div class="page-shell">
+  <div class="container container--narrow">
+    {% if parent %}
+      <a class="back-link" href="{{ parent.url | relative_url }}">
+        <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to {{ parent.title }}
+      </a>
+    {% endif %}
 
-    <p class="post-date heading">
-      {% assign parent = site.pages | where:"show_collection",project.collection | first %}
-      {% if parent %}
-        <a href="{{ parent.url | relative_url }}" class="flip-title" property="genre">{{ parent.title }}</a>
-        {{ separator }}
+    <article id="project" role="article" vocab="http://schema.org/" typeof="CreativeWork">
+      <header class="page-header">
+        <h1 property="name">{{ project.title }}</h1>
+
+        {% if project.collection != 'research' or project.links %}
+          <div class="article-meta">
+            {% if project.collection != 'research' and project.date %}
+              <time datetime="{{ project.date | date_to_xmlschema }}">{{ project.date | date: "%B %e, %Y" }}</time>
+            {% endif %}
+            {% if project.links %}
+              {% for link in project.links %}
+                <a href="{{ link.url }}" target="_blank" rel="noopener noreferrer" property="sameAs">{{ link.title }}</a>
+              {% endfor %}
+            {% endif %}
+          </div>
+        {% endif %}
+      </header>
+
+      {% assign hero_img = project.screenshot | default: project.image %}
+      {% if hero_img %}
+        <figure class="article-hero">
+          <img src="{{ hero_img | relative_url }}" alt="{{ project.title }}" property="image" decoding="async" />
+          {% if project.description %}
+            <figcaption property="description">{{ project.description | markdownify | remove: '<p>' | remove: '</p>' }}</figcaption>
+          {% endif %}
+        </figure>
+      {% elsif project.description %}
+        <p class="page-header__lead">{{ project.description | markdownify | remove: '<p>' | remove: '</p>' }}</p>
       {% endif %}
 
+      <div class="prose">
+        {{ content }}
+      </div>
+    </article>
 
-      <time datetime="{{ project.date | date_to_xmlschema }}">{{ project.date | date:proj_format }}</time>
-      {% if project.end_date.size > 0 %}
-        {{from_to_separator}}
-        <time datetime="{{ project.end_date | date_to_xmlschema }}">{{ project.end_date | date:proj_format }}</time>
-      {% endif %}
+    {% assign siblings = site[project.collection] %}
+    {% if project.collection != 'research' %}
+      {% assign siblings = siblings | sort: "date" | reverse %}
+    {% endif %}
 
-      <span class="fr">
-        <span class="sr-only">{{ separator }} {{ site.data.strings.links | default:"Links" }}{{ site.data.strings.colon }}</span>
-        {% for link in project.links %}
-          <a class="external" href="{{ link.url }}" property="sameAs">{{ link.title }}</a>
-          {% unless forloop.last %}{{ separator }}{% endunless %}
+    <section class="related-strip" aria-labelledby="related-heading">
+      <h2 id="related-heading">
+        {% if project.collection == 'research' %}Other Research Areas{% else %}More Press &amp; Outreach{% endif %}
+      </h2>
+      <div class="card-grid">
+        {% assign shown = 0 %}
+        {% for item in siblings %}
+          {% if item.url != project.url and shown < 2 %}
+            <article class="editorial-card">
+              <div class="editorial-card__body">
+                <h3 class="editorial-card__title">
+                  <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+                </h3>
+                {% if item.caption %}
+                  <p class="editorial-card__excerpt">{{ item.caption }}</p>
+                {% endif %}
+              </div>
+            </article>
+            {% assign shown = shown | plus: 1 %}
+          {% endif %}
         {% endfor %}
-      </span>
-    </p>
-
-    {% assign screenshot = project.screenshot %}
-    <div class="img lead sixteen-nine">
-      {% if screenshot %}
-        {% include components/hy-img.html
-          img=screenshot
-          sizes="(min-width: 90em) 48rem, (min-width: 54em) 42rem, (min-width: 42em) 38rem, 100vw"
-          alt=project.title
-          property="image"
-        %}
-      {% endif %}
-    </div>
-
-    {% include components/message.html text=project.description hide=page.hide_description property="description" alt="" %}
-    {% if project.caption %}<meta property="disambiguatingDescription" content="{{ project.caption }}"/>{% endif %}
-  </header>
-
-  {{ content }}
-</article>
-
-<hr class="dingbat related" />
-
-{% assign addons = page.addons | default:site.hydejack.project_addons %}
-{% unless addons %}{% assign addons = "about,newsletter,other" | split:"," %}{% endunless %}
-<!-- {% for addon in addons %}
-  {% case addon %}
-  {% when 'about' %}
-     {% include components/about.html %}
-  {% when 'newsletter' %}
-    {% include pro/newsletter.html %}
-  {% when 'other' %}
-    {% include pro/other-projects.html %}
-  {% else %}
-  {% endcase %}
-{% endfor %} -->
+      </div>
+    </section>
+  </div>
+</div>

@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Camila Amorim
 position: Postdoc
 twitter: amorim_cfa

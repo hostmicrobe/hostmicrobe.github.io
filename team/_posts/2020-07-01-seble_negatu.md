@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Seble Negatu
 position: Rotation Student (IGG)
 email: snegatu@pennmedicine.upenn.edu

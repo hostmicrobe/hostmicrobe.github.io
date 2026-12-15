@@ -1,69 +1,81 @@
 ---
 layout: default
-title: Beiting lab and CHMI team
+title: Beiting Lab Team
+wide: true
+description: >
+  Meet the researchers, trainees, and alumni of the Beiting Lab at PennVet.
 categories:
- - team
+  - team
 ---
 
-<div class="row">
-	<div class="col-md-12">
-		<div class="title">
-			Current members
-		</div>
-	</div>
-</div>
+<section class="team-section" aria-labelledby="current-members-heading">
+  <h2 id="current-members-heading" class="team-section__title">Current Members</h2>
 
-<div class="bigspacer"></div>
+  <div class="team-grid">
+    {% for member in site.categories.team reversed %}
+      {% if member.alumni != true %}
+        <article class="member-card">
+          <a class="member-card__photo-link" href="{{ member.url | relative_url }}">
+            {% if member.image and member.image != "" %}
+              <img
+                class="member-card__photo"
+                src="{{ member.image | relative_url }}"
+                alt="{{ member.title }}"
+                loading="lazy"
+                decoding="async"
+              />
+            {% else %}
+              {% assign parts = member.title | split: " " %}
+              <span class="member-card__placeholder" aria-hidden="true">
+                {{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}
+              </span>
+            {% endif %}
+          </a>
+          <div class="member-card__body">
+            <h3 class="member-card__name">
+              <a href="{{ member.url | relative_url }}">{{ member.title }}</a>
+            </h3>
+            {% if member.position %}
+              <p class="member-card__role">{{ member.position }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endif %}
+    {% endfor %}
+  </div>
+</section>
 
-{% for member in site.categories.team reversed %}
-	{% if member.alumni != true %}
-    {% cycle 'add rows': '<div class="row">', '', '' %}
-		<div class="col-md-4 memberbox">
-			<div class="media">
-  				<a class="pull-left" href="{{ member.url }}">
-    				<img width=260 class="media-object" src="{{ member.image }}">
-  				</a>
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				<p class="note">{{ member.position }}</p>
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows': '', '</div>', '</div>' %}
+<section class="team-section" aria-labelledby="alumni-heading">
+  <h2 id="alumni-heading" class="team-section__title">Lab Alumni</h2>
 
-<div class="row">
-	<div class="col-md-12">
-		<div class="title">
-			Past members
-		</div>
-	</div>
-</div>
-
-<div class="bigspacer"></div>
-
-{% for member in site.categories.team reversed %}
-	{% if member.alumni == true %}
-    {% cycle 'add rows 2': '<div class="row">', '', '' %}
-		<div class="col-md-4 memberbox">
-			<div class="media">
-  				
-  				<a class="pull-left" href="{{ member.url }}">
-    				<img width=160 class="media-object" src="{{ member.image }}">
-  				</a>
-  				
- 			 	<div class="media-body">
-    				<div class="head media-heading"><a href="{{ member.url }}" class="off">{{ member.title }}</a></div>
-    				<p class="note">{{ member.position }}</p>
-  				</div>
-			</div>
-			<div class="bigspacer"></div>
-        </div>
-    {% cycle 'close rows 2': '', '', '</div>' %}
-    {% endif %}
-{% endfor %}
-{% cycle 'close rows 2': '', '</div>', '</div>' %}
+  <ul class="alumni-grid">
+    {% for member in site.categories.team reversed %}
+      {% if member.alumni == true %}
+        {% assign parts = member.title | split: " " %}
+        <li class="alumni-item">
+          {% if member.image and member.image != "" %}
+            <img
+              class="alumni-item__thumb"
+              src="{{ member.image | relative_url }}"
+              alt=""
+              width="48"
+              height="48"
+              loading="lazy"
+              decoding="async"
+            />
+          {% else %}
+            <span class="alumni-item__initials" aria-hidden="true">
+              {{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}
+            </span>
+          {% endif %}
+          <div class="alumni-item__info">
+            <a class="alumni-item__name" href="{{ member.url | relative_url }}">{{ member.title }}</a>
+            {% if member.position %}
+              <span class="alumni-item__role">{{ member.position }}</span>
+            {% endif %}
+          </div>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+</section>

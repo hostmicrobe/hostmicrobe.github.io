@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Celine Adomakoh
 position: Undergraduate researcher
 email: aceline@sas.upenn.edu

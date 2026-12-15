@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Samantha Morton
 position: Undergraduate researcher
 email: smmorton@upenn.edu

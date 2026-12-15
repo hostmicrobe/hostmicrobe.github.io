@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Luke Kazmierski
 position: Veterinary Student Researcher
 email: lukekaz@vet.upenn.edu

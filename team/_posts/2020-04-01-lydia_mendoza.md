@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Lydia Mendoza
 position: Rotation Student (MVP)
 email: lydiamz@pennmedicine.upenn.edu

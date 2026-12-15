@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Alex Berry
 position: Postdoc
 scholar: hcBF4HkAAAAJ

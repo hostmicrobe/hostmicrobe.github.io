@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Erin DeNardo
 position: Dual degree VMD/PhD student
 email: denardo@vet.upenn.edu

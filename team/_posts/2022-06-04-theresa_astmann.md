@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Theresa Astmann
 position: Dual degree VMD/PhD student
 email: tastmann@vet.upenn.edu

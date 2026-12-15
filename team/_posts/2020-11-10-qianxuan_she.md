@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Qianxuan She
 position: Rotation Student (MVP)
 email: qianxuan@pennmedicine.upenn.edu

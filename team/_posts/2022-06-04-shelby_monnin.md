@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Shelby Monnin
 position: Veterinary student
 email: smonnin@vet.upenn.edu

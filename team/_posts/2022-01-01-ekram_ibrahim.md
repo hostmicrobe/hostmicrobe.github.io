@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Ekram Ibrahim
 position: Undergraduate researcher
 email: ekrami@sas.upenn.edu

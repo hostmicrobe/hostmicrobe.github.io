@@ -1,190 +1,89 @@
 ---
-layout: default
+layout: base
 ---
 
 {% assign member = page %}
 
-<div class="row">
-	<div class="col-md-12">
-		<div class="media">
-			{% if member.image %}
-			<img class="pull-left pad-right media-object" width=120 src="{{ member.image }}">
-			{% endif %}
-			<div class="media-body titlebox">
-				<div class="bigtitle media-heading">
-					{{ member.title }}
-				</div>
-				<p>
-				<div class="smallhead">
-					{{ member.position }}
-				</div>
-			</div>
-		</div>
-	</div>
-</div>
+<div class="page-shell">
+  <div class="container">
+    <a class="back-link" href="{{ '/team/' | relative_url }}">
+      <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Back to Team
+    </a>
 
-<div class="bigspacer"></div>
+    <div class="member-profile">
+      <aside class="member-profile__aside" aria-label="Member details and links">
+        {% if member.image and member.image != "" %}
+          <img
+            class="member-profile__avatar"
+            src="{{ member.image | relative_url }}"
+            alt="{{ member.title }}"
+            decoding="async"
+          />
+        {% endif %}
 
-<div class="row">
-	<div class="col-md-3">
-		{% if member.cv %}
-		<div class="smallhead">
-			CV
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-file-text-o fa-fw"></i>
-			<a class="off" href="{{ member.cv }}">{{ member.cv | split: '/' | last }}</a>
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-		{% if member.twitter %}
-		<div class="smallhead">
-			Twitter
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-twitter fa-fw"></i>
-			<a class="off" href="https://twitter.com/{{ member.twitter }}">{{ member.twitter }}</a>
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-		{% if member.github %}
-		<div class="smallhead">
-			GitHub
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-github-alt fa-fw"></i>
-			<a class="off" href="https://github.com/{{ member.github }}">{{ member.github }}</a>
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-		{% if member.scholar %}
-		<div class="smallhead">
-			Google Scholar
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-book fa-fw"></i>
-			<a class="off" href="http://scholar.google.com/citations?user={{ member.scholar }}">{{ member.title }}</a>
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-		{% if member.calendar %}
-		<div class="smallhead">
-			Calendar
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-calendar fa-fw"></i>
-			<a class="off" href="{{ member.calendar }}">{{ member.title }}</a>
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-		{% if member.email %}
-		{% assign emailarray = member.email | split: '@' %}
-		<div class="smallhead">
-			Email
-		</div>
-		<div class="pad-left note">
-			<div class="smallspacer"></div>
-			<i class="fa fa-inbox fa-fw"></i>
-			{{ emailarray.first }}<span style="display:none">obfuscate</span>@{{ emailarray.last }}
-		</div>
-		<div class="bigspacer"></div>
-		{% endif %}
-	</div>
-	<div class="col-md-8">
-		<div class="post">
-			{{ content }}
-		</div>
+        <ul class="member-profile__links">
+          {% if member.email and member.email != "" %}
+            <li>
+              <a class="member-profile__link" href="mailto:{{ member.email }}">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.75"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>{{ member.email }}</span>
+              </a>
+            </li>
+          {% endif %}
 
-		{% assign lastname = member.title | split: ' ' | last %}
-		{% assign firstinitial = member.title | split: ' ' | first | slice: 0 %}
-		{% assign searchstring = lastname | append: ' ' | append: firstinitial %}
+          {% if member.scholar and member.scholar != "" %}
+            <li>
+              <a class="member-profile__link" href="https://scholar.google.com/citations?user={{ member.scholar }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3L2 9l10 6 10-6-10-6Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M6 11.5v5.5c0 1.7 2.7 3 6 3s6-1.3 6-3v-5.5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span>Google Scholar</span>
+              </a>
+            </li>
+          {% endif %}
 
-		{% for paper in site.categories.papers %}
-		{% if paper.authors contains searchstring %}
-		{% assign papersq = true %}
-		{% endif %}
-		{% endfor %}
+          {% if member.github and member.github != "" %}
+            <li>
+              <a class="member-profile__link" href="https://github.com/{{ member.github }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C5.3 1.6 4.1 2 4.1 2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                <span>GitHub (@{{ member.github }})</span>
+              </a>
+            </li>
+          {% endif %}
 
-		{% if papersq == true %}
-		<div class="bigspacer"></div>
-		<div class="head">Papers</div>
-		<div class="spacer"></div>
-		{% for paper in site.categories.papers %}
-		{% if paper.authors contains searchstring %}
-		<p><a href="{{ paper.url }}" class="off">{{ paper.title }}</a>
-		{% endif %}
-		{% endfor %}
-		{% endif %}
+          {% if member.twitter and member.twitter != "" %}
+            <li>
+              <a class="member-profile__link" href="https://twitter.com/{{ member.twitter }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 4l16 16M20 4L4 20" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span>@{{ member.twitter }}</span>
+              </a>
+            </li>
+          {% endif %}
 
-		{% for project in site.data.projects %}
-			{% for contributor in project.contributors %}
-				{% if contributor.login == member.github %}
-					{% assign projectsq = true %}
-				{% endif %}
-			{% endfor %}
-		{% endfor %}
+          {% if member.cv and member.cv != "" %}
+            <li>
+              <a class="member-profile__link" href="{{ member.cv | relative_url }}" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9l-6-6Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/><path d="M14 3v6h6M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>
+                <span>Curriculum Vitae</span>
+              </a>
+            </li>
+          {% endif %}
+        </ul>
+      </aside>
 
-		{% if projectsq == true %}
-		<div class="bigspacer"></div>
-		<div class="head">Projects</div>
-		<div class="spacer"></div>
-		{% for project in site.data.projects %}
-			{% assign present = false %}
-			{% for contributor in project.contributors %}
-				{% if contributor.login == member.github %}
-					{% assign present = true %}
-				{% endif %}
-			{% endfor %}
-			{% if present == true %}
-				<p><a href="{{ project.url }}" class="off">{{ project.title }} - {{ project.description }}</a>
-			{% endif %}
-		{% endfor %}
-		{% endif %}
+      <article class="member-profile__main" role="article">
+        <header class="member-profile__header">
+          <h1>{{ member.title }}</h1>
+          {% if member.position %}
+            <p class="member-profile__role">
+              {{ member.position }}{% if member.alumni %} · Lab Alumnus{% endif %}
+            </p>
+          {% endif %}
+        </header>
 
-		{% for post in site.categories.blog %}
-			{% if post.author %}
-				{% if member.title == post.author %}
-					{% assign postsq = true %}
-				{% endif %}
-			{% endif %}
-			{% if post.authors %}
-				{% for author in post.authors %}
-					{% if member.title == author %}
-						{% assign postsq = true %}
-					{% endif %}
-				{% endfor %}
-			{% endif %}
-		{% endfor %}
-
-		{% if postsq == true %}
-			<div class="bigspacer"></div>
-			<div class="head">Posts</div>
-			<div class="spacer"></div>
-			{% for post in site.categories.blog %}
-				{% if post.author %}
-					{% if member.title == post.author %}
-						<p><a href="{{ post.url }}" class="off">{{ post.title }}</a>
-					{% endif %}
-				{% endif %}
-				{% if post.authors %}
-					{% assign found = false %}
-					{% for author in post.authors %}
-						{% if member.title == author %}
-							{% assign found = true %}
-						{% endif %}
-					{% endfor %}
-					{% if found %}
-						<p><a href="{{ post.url }}" class="off">{{ post.title }}</a>
-					{% endif %}
-				{% endif %}
-			{% endfor %}
-		{% endif %}
-
-	</div>
-	<div class="col-md-1"></div>
+        <div class="prose">
+          {{ content }}
+        </div>
+      </article>
+    </div>
+  </div>
 </div>

@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Jessica DiStefano
 position: PennVet NIH-BI fellow
 email: jdistef@upenn.edu

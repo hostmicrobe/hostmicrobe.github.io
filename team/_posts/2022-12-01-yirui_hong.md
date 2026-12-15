@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Yirui Hong
 position: Rotation Student (Biology)
 email: yrhong@sas.upenn.edu

@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Elise Krespan
 position: Research Specialist
 alumni: true

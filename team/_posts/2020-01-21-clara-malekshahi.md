@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Clara Malekshahi
 position: Research Specialist
 email: claramal@vet.upenn.edu

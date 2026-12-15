@@ -1,16 +1,246 @@
 ---
-layout: welcome
-cover: true
-image: 
+layout: home
+title: Beiting Lab — Infectious Diseases & Computational Biology at PennVet
+description: The Beiting Lab at PennVet studies infectious diseases, host immunity, and the microbiome through genomics, microbiology, and One Health collaborations.
 ---
 
-# About the Beiting lab
+{% assign carousel_images = site.static_files | where_exp: "file", "file.path contains 'assets/img/carousel/'" | where_exp: "file", "file.extname == '.jpg' or file.extname == '.jpeg' or file.extname == '.png' or file.extname == '.webp'" %}
 
-![Full-width image](https://hostmicrobe.github.io/assets/img/saa1.png){:.lead data-width="800" data-height="200"}
+<section class="hero hero--carousel" aria-labelledby="hero-heading">
+  {% if carousel_images.size > 0 %}
+    <div class="hero-carousel" aria-hidden="true">
+      {% for img in carousel_images %}
+        <img
+          class="hero-carousel__slide{% if forloop.first %} is-active{% endif %}"
+          {% if forloop.first %}
+            src="{{ img.path | relative_url }}"
+            fetchpriority="high"
+          {% else %}
+            data-src="{{ img.path | relative_url }}"
+          {% endif %}
+          alt=""
+          decoding="async"
+        />
+      {% endfor %}
+    </div>
+    <div class="hero__scrim" aria-hidden="true"></div>
+  {% endif %}
 
-We study the biological basis of diseases caused by microbes -- whether it be a parasitic worm, a pathogenic bacterium, or a complex microbial community in the gut. Our group makes up the Center for Host-Microbial Interactions, at [PennVet](https://www.vet.upenn.edu/), and our research leverages a diverse skill set that cuts across the disciplines of genomics, microbiology and immunology. We engage in collaborative projects that benefit from close interactions with veterinarians and human clinicans alike. Our research embodies the idea of [One-Health]{:.heading.flip-title} - that humans, animals and the enviroment are interconnected, and that we all live in a microbial world. We are located at the The University of Pennsylvania, in the [Department of Pathobiology](https://www.vet.upenn.edu/research/academic-departments/pathobiology/).
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <h1 id="hero-heading" class="hero__title">Host-microbe interactions and infectious diseases from the lab to the field.</h1>
+      <p class="hero__lead">
+        We study the biological basis of diseases caused by microbes—from parasitic worms and protozoans to pathogenic bacteria and complex gut microbiomes. Based in the <a href="https://www.vet.upenn.edu/research/academic-departments/pathobiology/" target="_blank" rel="noopener noreferrer">Department of Pathobiology</a> at <a href="https://www.vet.upenn.edu/" target="_blank" rel="noopener noreferrer">PennVet</a>, our laboratory combines genomics, microbiology, and immunology in close collaboration with veterinary and human clinicians.
+      </p>
+      <div class="hero__actions">
+        <a class="btn btn--light" href="{{ '/research/' | relative_url }}">Explore Our Research</a>
+        <a class="btn btn--ghost-light" href="{{ '/join/' | relative_url }}">Join the Lab</a>
+      </div>
+    </div>
 
-{:.related-posts.faded}
+    {% if carousel_images.size > 1 %}
+      <div class="hero-controls" role="region" aria-label="Background photo carousel controls">
+        <button type="button" class="hero-controls__btn" id="hero-prev" aria-label="Previous background photo">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <button type="button" class="hero-controls__btn" id="hero-toggle" aria-label="Pause background slideshow" aria-pressed="false">
+          <svg class="icon-pause" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5.5 3.5v9M10.5 3.5v9" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="icon-play" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><path d="M5 3.5l7.5 4.5L5 12.5v-9Z" fill="currentColor"/></svg>
+        </button>
+        <button type="button" class="hero-controls__btn" id="hero-next" aria-label="Next background photo">
+          <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <span class="hero-controls__counter" id="hero-counter" aria-live="off">1 / {{ carousel_images.size }}</span>
+      </div>
+    {% endif %}
+  </div>
+</section>
 
-[One-Health]: _projects/onehealth.md
+{% if carousel_images.size > 1 %}
+<script>
+  (function () {
+    var slides = Array.prototype.slice.call(document.querySelectorAll('.hero-carousel__slide'));
+    if (slides.length < 2) return;
+    var counter = document.getElementById('hero-counter');
+    var toggleBtn = document.getElementById('hero-toggle');
+    var prevBtn = document.getElementById('hero-prev');
+    var nextBtn = document.getElementById('hero-next');
+    var current = 0;
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var paused = reduceMotion;
+    var timer = null;
 
+    function hydrate(idx) {
+      var img = slides[(idx + slides.length) % slides.length];
+      if (img && img.dataset && img.dataset.src && !img.getAttribute('src')) {
+        img.setAttribute('src', img.dataset.src);
+      }
+    }
+
+    function show(idx) {
+      slides[current].classList.remove('is-active');
+      current = (idx + slides.length) % slides.length;
+      hydrate(current);
+      hydrate(current + 1);
+      slides[current].classList.add('is-active');
+      if (counter) counter.textContent = (current + 1) + ' / ' + slides.length;
+    }
+
+    function syncToggle() {
+      if (!toggleBtn) return;
+      toggleBtn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+      toggleBtn.setAttribute('aria-label', paused ? 'Play background slideshow' : 'Pause background slideshow');
+      toggleBtn.classList.toggle('is-paused', paused);
+    }
+
+    function start() {
+      stop();
+      if (!paused) {
+        timer = window.setInterval(function () { show(current + 1); }, 5500);
+      }
+    }
+
+    function stop() {
+      if (timer) { window.clearInterval(timer); timer = null; }
+    }
+
+    hydrate(1);
+    syncToggle();
+    start();
+
+    if (toggleBtn) {
+      toggleBtn.addEventListener('click', function () {
+        paused = !paused;
+        syncToggle();
+        if (paused) stop(); else start();
+      });
+    }
+    if (prevBtn) {
+      prevBtn.addEventListener('click', function () {
+        show(current - 1);
+        start();
+      });
+    }
+    if (nextBtn) {
+      nextBtn.addEventListener('click', function () {
+        show(current + 1);
+        start();
+      });
+    }
+  })();
+</script>
+{% endif %}
+
+<section class="home-section" aria-labelledby="research-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="research-heading">Research Areas</h2>
+      <a class="section-head__link" href="{{ '/research/' | relative_url }}">All research areas &rarr;</a>
+    </div>
+
+    <div class="card-grid">
+      {% for item in site.research %}
+        <article class="editorial-card">
+          {% if item.image %}
+            <a class="editorial-card__media" href="{{ item.url | relative_url }}">
+              <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
+            </a>
+          {% endif %}
+          <div class="editorial-card__body">
+            <h3 class="editorial-card__title">
+              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            </h3>
+            {% if item.caption %}
+              <p class="editorial-card__excerpt">{{ item.caption }}</p>
+            {% endif %}
+            <a class="editorial-card__cta" href="{{ item.url | relative_url }}">
+              Read overview
+              <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-section--tinted" aria-labelledby="resources-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="resources-heading">Open Science, Data &amp; Training</h2>
+      <a class="section-head__link" href="{{ '/publications/' | relative_url }}">Browse publications &rarr;</a>
+    </div>
+
+    <div class="resource-list">
+      <article class="resource-item">
+        <h3>MicrobiomeDB</h3>
+        <p>A public discovery platform built with VEuPathDB empowering researchers to integrate, query, and visualize microbiome datasets and clinical metadata across human and animal studies.</p>
+        <a class="resource-item__link" href="https://microbiomedb.org/" target="_blank" rel="noopener noreferrer">Visit MicrobiomeDB &rarr;</a>
+      </article>
+
+      <article class="resource-item">
+        <h3>DIYtranscriptomics</h3>
+        <p>Our open-access semester-long UPenn course teaching wet-lab biologists reproducible RNA-seq analysis, visualization, and data science using R and Bioconductor.</p>
+        <a class="resource-item__link" href="https://diytranscriptomics.com/" target="_blank" rel="noopener noreferrer">Explore the course &rarr;</a>
+      </article>
+
+      <article class="resource-item">
+        <h3>Protocols &amp; Services</h3>
+        <p>Open standard operating procedures, sequencing workflows, and genomics resources developed and shared by the lab.</p>
+        <a class="resource-item__link" href="https://protocols.hostmicrobe.org/" target="_blank" rel="noopener noreferrer">View protocols &rarr;</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="home-section" aria-labelledby="press-heading">
+  <div class="container">
+    <div class="section-head">
+      <h2 id="press-heading">Recent Press &amp; Outreach</h2>
+      <a class="section-head__link" href="{{ '/press/' | relative_url }}">All press &amp; outreach &rarr;</a>
+    </div>
+
+    {% assign recent_press = site.projects | sort: "date" | reverse %}
+    <div class="card-grid card-grid--three">
+      {% for item in recent_press limit: 3 %}
+        <article class="editorial-card">
+          {% if item.image %}
+            <a class="editorial-card__media" href="{{ item.url | relative_url }}">
+              <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
+            </a>
+          {% endif %}
+          <div class="editorial-card__body">
+            {% if item.date %}
+              <time class="editorial-card__meta" datetime="{{ item.date | date_to_xmlschema }}">
+                {{ item.date | date: "%B %Y" }}
+              </time>
+            {% endif %}
+            <h3 class="editorial-card__title">
+              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+            </h3>
+            {% if item.caption %}
+              <p class="editorial-card__excerpt">{{ item.caption }}</p>
+            {% endif %}
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="home-section home-section--tinted" aria-labelledby="join-heading">
+  <div class="container">
+    <div class="cta-band">
+      <div class="cta-band__copy">
+        <h2 id="join-heading">Interested in rotating, joining, or collaborating?</h2>
+        <p>
+          We welcome inquiries from prospective PhD and VMD/PhD students, postdoctoral fellows, undergraduates, and veterinary or human clinical collaborators at the University of Pennsylvania and beyond.
+        </p>
+      </div>
+      <div class="cta-band__actions">
+        <a class="btn btn--primary" href="{{ '/join/' | relative_url }}">Join Us &amp; Contact</a>
+        <a class="btn btn--outline" href="mailto:beiting@upenn.edu">Email Daniel Beiting</a>
+      </div>
+    </div>
+  </div>
+</section>

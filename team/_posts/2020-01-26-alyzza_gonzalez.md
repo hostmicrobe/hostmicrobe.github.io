@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Alyssa Gonzalez
 position: Master's student
 email: alyg@sas.upenn.edu

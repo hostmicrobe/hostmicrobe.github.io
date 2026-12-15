@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Wojtek Basant
 position: Bioinformatician / Senior Application Developer
 email: wbazant@vet.upenn.edu

@@ -19,7 +19,7 @@ baseurl:               ''
 lang:                  en
 
 # The title of your blog. Used in the sidebar and the browser tab.
-title:                 Host + Microbe
+title:                 Beiting Lab
 
 # A short description (~150 chars) of the page used for the meta description tag.
 # Can use markdown, but no more than one paragraph (enforced by `>`)
@@ -36,7 +36,7 @@ keywords:              [Genomics, Microbiome, Infectious diseases, Immunology, M
 # A (square) logo for your site.
 # If provided, it will be shown at the top of the sidebar.
 # It also used by the `jekyll-seo-tag` plugin.
-logo:                  /assets/icons/labicon2.png
+logo:                  /assets/icons/beiting-lab-logo.png
 
 # This should be the same author as first entry in `_data/authors.yml`.
 author:
@@ -45,24 +45,22 @@ author:
   # Used by `jekyll-seo-tag`:
   twitter:             hostmicrobe
 
-# Add links to the sidebar.
+# Add links to the top navigation bar.
 menu:
+  - title:             About
+    url:               /
+  - title:             Research
+    url:               /research/
   - title:             Team
     url:               /team/
-  - title:             Research
-    url:               /research/  
-  # - title:             Documentation
-  #   url:               /docs/
   - title:             Publications
     url:               /publications/
   - title:             Press
     url:               /press/
-  # - title:             Teaching
-  #   url:               http://diytranscriptomics.com/
-  # - title:             MicrobiomeDB
-  #   url:               https://microbiomedb.org/
-  - title:             Protocols and Services
+  - title:             Protocols
     url:               https://protocols.hostmicrobe.org/
+  - title:             Join Us
+    url:               /join/
 
 # Add links to the footer.
 # Typically you'll want to link to your cookie- or privacy policy (if appliable), etc..
@@ -88,12 +86,12 @@ paginate_path:         /blog/page-:num/
 
 # Sidebar image and theme color of the site.
 accent_image:          /assets/img/pennvet.jpg
-accent_color:          rgb(79,177,186)
+accent_color:          '#136B74'
 
 # This is used for the `theme-color` meta tag,
 # which changes the background color of the browser UI in certain browsers.
 # Defaults to `accent_color`.
-theme_color:           rgb(25,55,71)
+theme_color:           '#0F2439'
 
 # The string encoding which fonts to fetch from Google Fonts.
 # See: <https://hydejack.com/docs/configuration/>
@@ -140,7 +138,8 @@ defaults:
 
 # Set your Google Analytics id to receive `pageview` events.
 # To remove Google Anaylics from your page, remove the line below.
-google_analytics:      UA-131349832-2
+# Universal Analytics (UA-*) was sunset in July 2023.
+# google_analytics:      UA-131349832-2
 
 # Setting a disqus shortname will enable the comment section on
 # pages with `comments: true` in the front matter.
@@ -164,16 +163,16 @@ hydejack:
   no_google_fonts:     false
 
   # Set to `true` if you don't want to show an icon indicating external links
-  no_mark_external:    true
+  no_mark_external:    false
 
   # Set to `true` if third party plugins fail to work with dynamically loaded pages
-  no_push_state:       false
+  no_push_state:       true
 
   # Set to `true` if you want to disable the drawer
-  no_drawer:           false
+  no_drawer:           true
 
   # Set to `true` to prevent usage of `hy-img` (lazy-loading images).
-  no_img:              false
+  no_img:              true
 
   # Set to `true` if you do not want parts of the css inlined in <head/>
   # This will increase site build speed dramatically!
@@ -211,7 +210,7 @@ hydejack:
     always:            false
 
     # Set to `true` to use the dark theme based on visitors' local time.
-    dynamic:           true
+    dynamic:           false
     sunrise:           6
     sunset:            18
 
@@ -233,11 +232,11 @@ hydejack:
 collections:
   featured_categories:
     permalink:         /blog/:name/
-    output:            true
+    output:            false
 
   featured_tags:
     permalink:         /tag-:name/
-    output:            true
+    output:            false
 
   projects:
     permalink:         /projects/:path/
@@ -263,8 +262,18 @@ exclude:
   - _js
   - _plugins
   - .sass-cache
-include:
+  - docs
+  - forms-by-example.md
+  - CHANGELOG.md
+  - resume.md
+  - posts.md
   - LICENSE.md
+  - NOTICE.md
+  - licenses
+  - blog
+  - assets/Resume.pdf
+  - IMPECCABLE_AUDIT_REPORT.md
+include:
   - .well-known
 
 
@@ -275,14 +284,12 @@ plugins:
   - jekyll-default-layout
   - jekyll-feed
   - jekyll-optional-front-matter
-  - jekyll-paginate
   - jekyll-readme-index
   - jekyll-redirect-from
   - jekyll-relative-links
   - jekyll-seo-tag
   - jekyll-sitemap
   - jekyll-titles-from-headings
-  - jekyll-replace-img
 
 # Theme
 # ---------------------------------------------------------------------------------------
@@ -336,15 +343,6 @@ relative_links:
 titles_from_headings:
   strip_title:         true
   collections:         true
-  
-replace_img:
-  re_img:              <img\s*(?<attrs>.*?)\s*/>
-  re_ignore:           (re|data)-ignore
-  replacement:         |
-    <hy-img root-margin="512px" %{attrs}>
-      <noscript><img data-ignore %{attrs}/></noscript>
-      <span slot="loading" class="loading"><span class="icon-cog"></span></span>
-    </hy-img>
 
 kramdown:
   footnote_backlink:   '&#x21a9;&#xfe0e;'

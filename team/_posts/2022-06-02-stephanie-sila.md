@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Stephanie Sila
 position: PennVet NIH-BI fellow
 email: ssila@upenn.edu

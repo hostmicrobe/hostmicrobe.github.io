@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Karen Hanze
 position: Physician Scientist
 email: hanzevillk@chop.edu

@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Felipe Pinheiro Vilela
 position: Visiting Scientist
 email: felipe.vilela@usp.br

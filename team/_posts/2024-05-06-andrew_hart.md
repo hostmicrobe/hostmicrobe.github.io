@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Andrew Hart
 position: Bioinformatician
 email: hartand@upenn.edu
