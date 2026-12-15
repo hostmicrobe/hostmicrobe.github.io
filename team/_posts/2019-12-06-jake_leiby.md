@@ -3,6 +3,7 @@ layout: member
 title: Jacob Leiby
 position: Rotation student (GCB)
 alumni: true
+image: /assets/img/team/jake.jpg
 currently: \"\"
 ---
 
