@@ -78,6 +78,12 @@ layout: base
               {{ member.position }}{% if member.alumni %} · Lab Alumnus{% endif %}
             </p>
           {% endif %}
+          {% assign current_role = member.currently | default: member.current_role %}
+          {% if current_role and current_role != "" %}
+            <p class="member-profile__current">
+              <span class="member-profile__current-label">Currently:</span> {{ current_role }}
+            </p>
+          {% endif %}
         </header>
 
         <div class="prose">

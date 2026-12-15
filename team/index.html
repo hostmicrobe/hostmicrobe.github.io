@@ -73,6 +73,12 @@ categories:
             {% if member.position %}
               <span class="alumni-item__role">{{ member.position }}</span>
             {% endif %}
+            {% assign current_role = member.currently | default: member.current_role %}
+            {% if current_role and current_role != "" %}
+              <span class="alumni-item__current">
+                <span class="alumni-item__current-label">Currently:</span> {{ current_role }}
+              </span>
+            {% endif %}
           </div>
         </li>
       {% endif %}

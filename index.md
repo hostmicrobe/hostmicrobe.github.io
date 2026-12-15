@@ -168,14 +168,30 @@ description: The Beiting Lab at PennVet studies infectious diseases, host immuni
   <div class="container">
     <div class="section-head">
       <h2 id="resources-heading">Open Science, Data &amp; Training</h2>
-      <a class="section-head__link" href="{{ '/publications/' | relative_url }}">Browse publications &rarr;</a>
+      <div class="section-head__actions">
+        <a class="section-head__link" href="{{ '/publications/' | relative_url }}">Browse publications &rarr;</a>
+        <div class="resource-controls" role="group" aria-label="Scroll resources">
+          <button type="button" class="resource-controls__btn" id="resource-prev" aria-label="Previous resource" disabled>
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3L5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <button type="button" class="resource-controls__btn" id="resource-next" aria-label="Next resource">
+            <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      </div>
     </div>
 
-    <div class="resource-list">
+    <div class="resource-list" id="resource-track" tabindex="0" aria-label="Open science, data, and training resources">
       <article class="resource-item">
         <h3>MicrobiomeDB</h3>
         <p>A public discovery platform built with VEuPathDB empowering researchers to integrate, query, and visualize microbiome datasets and clinical metadata across human and animal studies.</p>
         <a class="resource-item__link" href="https://microbiomedb.org/" target="_blank" rel="noopener noreferrer">Visit MicrobiomeDB &rarr;</a>
+      </article>
+
+      <article class="resource-item">
+        <h3>GutPath</h3>
+        <p>An interactive single-cell RNA and protein atlas of over 500,000 intestinal cells mapping epithelial and immune responses across diverse enteric infections.</p>
+        <a class="resource-item__link" href="https://gutpath.org/" target="_blank" rel="noopener noreferrer">Explore GutPath &rarr;</a>
       </article>
 
       <article class="resource-item">
@@ -192,6 +208,43 @@ description: The Beiting Lab at PennVet studies infectious diseases, host immuni
     </div>
   </div>
 </section>
+
+<script>
+  (function () {
+    var track = document.getElementById('resource-track');
+    var prevBtn = document.getElementById('resource-prev');
+    var nextBtn = document.getElementById('resource-next');
+    if (!track || !prevBtn || !nextBtn) return;
+
+    var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    function getStep() {
+      var firstCard = track.querySelector('.resource-item');
+      if (!firstCard) return 320;
+      var style = window.getComputedStyle(track);
+      var gap = parseFloat(style.columnGap || style.gap) || 24;
+      return firstCard.getBoundingClientRect().width + gap;
+    }
+
+    function syncButtons() {
+      var maxScroll = track.scrollWidth - track.clientWidth;
+      prevBtn.disabled = track.scrollLeft <= 2;
+      nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+    }
+
+    prevBtn.addEventListener('click', function () {
+      track.scrollBy({ left: -getStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    nextBtn.addEventListener('click', function () {
+      track.scrollBy({ left: getStep(), behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+
+    track.addEventListener('scroll', syncButtons, { passive: true });
+    window.addEventListener('resize', syncButtons);
+    syncButtons();
+  })();
+</script>
 
 <section class="home-section" aria-labelledby="press-heading">
   <div class="container">
@@ -239,7 +292,6 @@ description: The Beiting Lab at PennVet studies infectious diseases, host immuni
       </div>
       <div class="cta-band__actions">
         <a class="btn btn--primary" href="{{ '/join/' | relative_url }}">Join Us &amp; Contact</a>
-        <a class="btn btn--outline" href="mailto:beiting@upenn.edu">Email Daniel Beiting</a>
       </div>
     </div>
   </div>
