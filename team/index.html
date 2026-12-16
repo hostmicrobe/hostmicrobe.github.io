@@ -49,7 +49,7 @@ categories:
   <h2 id="alumni-heading" class="team-section__title">Lab Alumni</h2>
 
   <ul class="alumni-grid">
-    {% for member in site.categories.team reversed %}
+    {% for member in site.categories.team %}
       {% if member.alumni == true %}
         <li class="alumni-item">
           <div class="alumni-item__info">

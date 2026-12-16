@@ -43,39 +43,43 @@ layout: base
     {% else %}
       {% assign ordered_items = items | sort: "date" | reverse %}
       {% assign current_year = "" %}
-      {% for item in ordered_items %}
-        {% assign item_year = item.date | date: "%Y" %}
-        {% if item_year != current_year %}
-          {% unless forloop.first %}</div></section>{% endunless %}
-          <section class="year-group" aria-labelledby="year-{{ item_year }}">
-            <h2 id="year-{{ item_year }}" class="year-group__heading">{{ item_year }}</h2>
-            <div class="card-grid card-grid--three">
-          {% assign current_year = item_year %}
-        {% endif %}
-
-        <article class="editorial-card">
-          {% if item.image %}
-            <a class="editorial-card__media" href="{{ item.url | relative_url }}">
-              <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
-            </a>
+      <div class="card-grid card-grid--three">
+        {% for item in ordered_items %}
+          {% assign item_year = item.date | date: "%Y" %}
+          {% assign is_new_year = false %}
+          {% if item_year != current_year %}
+            {% assign is_new_year = true %}
+            {% assign current_year = item_year %}
           {% endif %}
-          <div class="editorial-card__body">
-            {% if item.date %}
-              <time class="editorial-card__meta" datetime="{{ item.date | date_to_xmlschema }}">
-                {{ item.date | date: "%B %Y" }}
-              </time>
-            {% endif %}
-            <h3 class="editorial-card__title">
-              <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
-            </h3>
-            {% if item.caption %}
-              <p class="editorial-card__excerpt">{{ item.caption }}</p>
-            {% endif %}
-          </div>
-        </article>
 
-        {% if forloop.last %}</div></section>{% endif %}
-      {% endfor %}
+          <article class="editorial-card{% if is_new_year %} editorial-card--year-start{% endif %}"{% if is_new_year %} id="year-{{ item_year }}"{% endif %}>
+            {% if item.image %}
+              <a class="editorial-card__media" href="{{ item.url | relative_url }}">
+                {% if is_new_year and item_year != "" %}
+                  <span class="press-year-marker">{{ item_year }}</span>
+                {% endif %}
+                <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
+              </a>
+            {% endif %}
+            <div class="editorial-card__body">
+              {% if is_new_year and item_year != "" and item.image == nil %}
+                <span class="press-year-marker press-year-marker--inline">{{ item_year }}</span>
+              {% endif %}
+              {% if item.date %}
+                <time class="editorial-card__meta" datetime="{{ item.date | date_to_xmlschema }}">
+                  {{ item.date | date: "%B %Y" }}
+                </time>
+              {% endif %}
+              <h2 class="editorial-card__title">
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              </h2>
+              {% if item.caption %}
+                <p class="editorial-card__excerpt">{{ item.caption }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
     {% endif %}
   </div>
 </div>

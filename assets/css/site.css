@@ -409,6 +409,11 @@ p {
   max-width: var(--measure);
 }
 
+.container--narrow .prose,
+.container--narrow .page-header__lead {
+  max-width: 100%;
+}
+
 .prose img {
   border-radius: var(--radius-md);
   margin-block: 1.5rem;
@@ -764,10 +769,38 @@ p {
 }
 
 .editorial-card__media {
+  position: relative;
   display: block;
   aspect-ratio: 16 / 9;
   overflow: hidden;
   background: var(--surface-subtle);
+}
+
+.press-year-marker {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.22rem 0.65rem;
+  font-family: var(--font-serif);
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.01em;
+  color: #FFFFFF;
+  background: var(--navy);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: var(--radius-sm);
+  box-shadow: 0 2px 8px rgba(15, 36, 57, 0.35);
+}
+
+.press-year-marker--inline {
+  position: static;
+  align-self: flex-start;
+  margin-bottom: 0.55rem;
+  box-shadow: none;
 }
 
 .editorial-card__media img {
