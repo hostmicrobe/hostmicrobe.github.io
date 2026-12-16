@@ -4,7 +4,14 @@ title: Beiting Lab — Infectious Diseases & Computational Biology at PennVet
 description: The Beiting Lab at PennVet studies infectious diseases, host immunity, and the microbiome through genomics, microbiology, and One Health collaborations.
 ---
 
-{% assign carousel_images = site.static_files | where_exp: "file", "file.path contains 'assets/img/carousel/'" | where_exp: "file", "file.extname == '.jpg' or file.extname == '.jpeg' or file.extname == '.png' or file.extname == '.webp'" %}
+{% assign carousel_files = site.static_files | where_exp: "file", "file.path contains 'assets/img/carousel/'" %}
+{% assign carousel_images = "" | split: "" %}
+{% for file in carousel_files %}
+  {% assign ext = file.extname | downcase %}
+  {% if ext == ".jpg" or ext == ".jpeg" or ext == ".png" or ext == ".webp" %}
+    {% assign carousel_images = carousel_images | push: file %}
+  {% endif %}
+{% endfor %}
 
 <section class="hero hero--carousel" aria-labelledby="hero-heading">
   {% if carousel_images.size > 0 %}
