@@ -34,7 +34,7 @@ description: The Beiting Lab at PennVet studies infectious diseases, host immuni
       </p>
       <div class="hero__actions">
         <a class="btn btn--light" href="{{ '/research/' | relative_url }}">Explore Our Research</a>
-        <a class="btn btn--ghost-light" href="{{ '/join/' | relative_url }}">Join the Lab</a>
+        <a class="btn btn--ghost-light" href="{{ '/publications/' | relative_url }}">Read Our Work</a>
       </div>
     </div>
 
