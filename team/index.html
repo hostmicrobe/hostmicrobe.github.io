@@ -51,23 +51,7 @@ categories:
   <ul class="alumni-grid">
     {% for member in site.categories.team reversed %}
       {% if member.alumni == true %}
-        {% assign parts = member.title | split: " " %}
         <li class="alumni-item">
-          {% if member.image and member.image != "" %}
-            <img
-              class="alumni-item__thumb"
-              src="{{ member.image | relative_url }}"
-              alt=""
-              width="48"
-              height="48"
-              loading="lazy"
-              decoding="async"
-            />
-          {% else %}
-            <span class="alumni-item__initials" aria-hidden="true">
-              {{ parts.first | slice: 0 }}{{ parts.last | slice: 0 }}
-            </span>
-          {% endif %}
           <div class="alumni-item__info">
             <a class="alumni-item__name" href="{{ member.url | relative_url }}">{{ member.title }}</a>
             {% if member.position %}

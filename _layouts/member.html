@@ -11,9 +11,21 @@ layout: base
       Back to Team
     </a>
 
-    <div class="member-profile">
+    {% assign show_avatar = false %}
+    {% if member.alumni != true and member.image and member.image != "" %}
+      {% assign show_avatar = true %}
+    {% endif %}
+    {% assign has_links = false %}
+    {% if member.email and member.email != "" %}{% assign has_links = true %}{% endif %}
+    {% if member.scholar and member.scholar != "" %}{% assign has_links = true %}{% endif %}
+    {% if member.github and member.github != "" %}{% assign has_links = true %}{% endif %}
+    {% if member.twitter and member.twitter != "" %}{% assign has_links = true %}{% endif %}
+    {% if member.cv and member.cv != "" %}{% assign has_links = true %}{% endif %}
+
+    <div class="member-profile{% unless show_avatar or has_links %} member-profile--single{% endunless %}">
+      {% if show_avatar or has_links %}
       <aside class="member-profile__aside" aria-label="Member details and links">
-        {% if member.image and member.image != "" %}
+        {% if show_avatar %}
           <img
             class="member-profile__avatar"
             src="{{ member.image | relative_url }}"
@@ -22,6 +34,7 @@ layout: base
           />
         {% endif %}
 
+        {% if has_links %}
         <ul class="member-profile__links">
           {% if member.email and member.email != "" %}
             <li>
@@ -68,7 +81,9 @@ layout: base
             </li>
           {% endif %}
         </ul>
+        {% endif %}
       </aside>
+      {% endif %}
 
       <article class="member-profile__main" role="article">
         <header class="member-profile__header">
