@@ -30,7 +30,7 @@ description: The Beiting Lab at PennVet studies infectious diseases, host immuni
     <div class="hero__content">
       <h1 id="hero-heading" class="hero__title">Host-microbe interactions and infectious diseases from the lab to the field.</h1>
       <p class="hero__lead">
-        We study the biological basis of diseases caused by microbes—from parasitic worms and protozoans to pathogenic bacteria and complex gut microbiomes. Based in the <a href="https://www.vet.upenn.edu/research/academic-departments/pathobiology/" target="_blank" rel="noopener noreferrer">Department of Pathobiology</a> at <a href="https://www.vet.upenn.edu/" target="_blank" rel="noopener noreferrer">PennVet</a>, our laboratory combines genomics, microbiology, and immunology in close collaboration with veterinary and human clinicians.
+        We use genomics, single-cell profiling, and microbiology to understand how pathogens and microbiomes shape host immunity, clinical outcomes, and antimicrobial resistance. Based in the <a href="https://www.vet.upenn.edu/research/academic-departments/pathobiology/" target="_blank" rel="noopener noreferrer">Department of Pathobiology</a> at <a href="https://www.vet.upenn.edu/" target="_blank" rel="noopener noreferrer">PennVet</a>, we partner with veterinary, human clinical, and global field teams—and build open-access data platforms and training tools for the broader research community.
       </p>
       <div class="hero__actions">
         <a class="btn btn--light" href="{{ '/research/' | relative_url }}">Explore Our Research</a>
