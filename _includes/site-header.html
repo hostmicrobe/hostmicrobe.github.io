@@ -1,0 +1,100 @@
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header" role="banner">
+  <div class="site-header__inner container">
+    <a class="site-brand" href="{{ '/' | relative_url }}">
+      <img
+        class="site-brand__mark"
+        src="{{ '/assets/icons/beiting-lab-logo.png' | relative_url }}"
+        alt=""
+        width="36"
+        height="36"
+      />
+      <span class="site-brand__text">
+        <span class="site-brand__title">{{ site.title }}</span>
+        <span class="site-brand__sub">University of Pennsylvania</span>
+      </span>
+    </a>
+
+    <div class="site-header__controls">
+      <nav id="site-nav" class="site-nav" aria-label="Primary navigation">
+        <ul class="site-nav__list">
+          {% assign current_url = page.url | default: '/' %}
+          {% for item in site.menu %}
+            {% assign is_external = false %}
+            {% if item.url contains 'http://' or item.url contains 'https://' %}
+              {% assign is_external = true %}
+            {% endif %}
+
+            {% assign is_active = false %}
+            {% unless is_external %}
+              {% if item.url == '/' %}
+                {% if current_url == '/' or current_url == '/index.html' %}
+                  {% assign is_active = true %}
+                {% endif %}
+              {% elsif item.url == '/press/' and page.collection == 'projects' %}
+                {% assign is_active = true %}
+              {% elsif item.url == '/research/' and page.collection == 'research' %}
+                {% assign is_active = true %}
+              {% elsif item.url == '/team/' and page.categories contains 'team' %}
+                {% assign is_active = true %}
+              {% elsif current_url == item.url or current_url contains item.url %}
+                {% assign is_active = true %}
+              {% endif %}
+            {% endunless %}
+
+            <li class="site-nav__item">
+              <a
+                class="site-nav__link{% if is_active %} is-active{% endif %}"
+                href="{% if is_external %}{{ item.url }}{% else %}{{ item.url | relative_url }}{% endif %}"
+                {% if is_active %}aria-current="page"{% endif %}
+                {% if is_external %}target="_blank" rel="noopener noreferrer"{% endif %}
+              >
+                <span>{{ item.title }}</span>
+                {% if is_external %}
+                  <svg class="icon-external" viewBox="0 0 16 16" width="13" height="13" aria-hidden="true" focusable="false">
+                    <path d="M6 3h7v7M13 3L6 10M3 6v7h7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                  <span class="sr-only"> (opens in new tab)</span>
+                {% endif %}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+      </nav>
+
+      <button
+        type="button"
+        id="theme-toggle"
+        class="icon-btn"
+        title="Switch color theme"
+        aria-label="Switch color theme"
+        aria-pressed="false"
+      >
+        <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M12 2.5v2.2M12 19.3v2.2M4.9 4.9l1.6 1.6M17.5 17.5l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.9 19.1l1.6-1.6M17.5 6.5l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+          <path d="M20.2 14.4A8.5 8.5 0 0 1 9.6 3.8a8.5 8.5 0 1 0 10.6 10.6Z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+        </svg>
+      </button>
+
+      <button
+        type="button"
+        id="nav-toggle"
+        class="icon-btn nav-toggle"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="site-nav"
+      >
+        <svg class="icon-menu" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+        <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false">
+          <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+</header>

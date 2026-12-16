@@ -6,41 +6,20 @@
   "name": "{{ site.title }}",
   "short_name": "{{ site.short_title | default:site.title }}",
   "description": "{{ site.description | markdownify | strip_html | strip_newlines }}",
-  "start_url": "{{ '/' | relative_url }}?utm_source=homescreen",
-  "theme_color": "{{ site.theme_color | default:site.accent_color | default:'#4fb1ba' }}",
-  "background_color": "{{ site.background_color | default:'#fff' }}",
-  "orientation": "portrait",
+  "start_url": "{{ '/' | relative_url }}",
+  "theme_color": "{{ site.theme_color | default:'#0F2439' }}",
+  "background_color": "#FAFBFD",
   "display": "standalone",
   "icons": [
     {
-      "src": "{{ 'assets/icons/icon@0,25x.png' | relative_url }}",
-      "type": "image/png",
-      "sizes": "48x48"
-    },
-    {
-      "src": "{{ 'assets/icons/icon@0,5x.png' | relative_url }}",
-      "type": "image/png",
-      "sizes": "96x96"
-    },
-    {
-      "src": "{{ 'assets/icons/icon@0,75x.png' | relative_url }}",
-      "type": "image/png",
-      "sizes": "144x144"
-    },
-    {
-      "src": "{{ 'assets/icons/icon.png' | relative_url }}",
+      "src": "{{ '/assets/icons/beiting-lab-logo-192.png' | relative_url }}",
       "type": "image/png",
       "sizes": "192x192"
     },
     {
-      "src": "{{ 'assets/icons/icon@2x.png' | relative_url }}",
+      "src": "{{ '/assets/icons/beiting-lab-logo.png' | relative_url }}",
       "type": "image/png",
-      "sizes": "384x384"
-    },
-    {
-      "src": "{{ 'assets/icons/icon@3x.png' | relative_url }}",
-      "type": "image/png",
-      "sizes": "576x576"
+      "sizes": "512x512"
     }
   ]
 }

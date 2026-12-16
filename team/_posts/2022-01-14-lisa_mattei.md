@@ -1,5 +1,5 @@
 ---
-layout: post
+layout: member
 title: Lisa Mattei
 position: Senior Research Investigator
 email: lmattei@vet.upenn.edu

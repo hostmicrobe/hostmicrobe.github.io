@@ -1,0 +1,50 @@
+<footer class="site-footer" role="contentinfo">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="site-footer__brand">
+        <a class="site-footer__logo-link" href="{{ '/' | relative_url }}">
+          <img src="{{ '/assets/icons/beiting-lab-logo.png' | relative_url }}" alt="" width="32" height="32" />
+          <span>{{ site.title }}</span>
+        </a>
+        <p class="site-footer__desc">
+          The Beiting Lab in the
+          <a href="https://www.vet.upenn.edu/research/academic-departments/pathobiology/" target="_blank" rel="noopener noreferrer">Department of Pathobiology</a>,
+          School of Veterinary Medicine, University of Pennsylvania.
+        </p>
+        <address class="site-footer__address">
+          3800 Spruce Street, Philadelphia, PA 19104<br />
+          <a href="mailto:beiting@upenn.edu">beiting@upenn.edu</a>
+        </address>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Lab Directory</h2>
+        <ul class="site-footer__links">
+          <li><a href="{{ '/' | relative_url }}">About</a></li>
+          <li><a href="{{ '/research/' | relative_url }}">Research</a></li>
+          <li><a href="{{ '/team/' | relative_url }}">Team</a></li>
+          <li><a href="{{ '/publications/' | relative_url }}">Publications</a></li>
+          <li><a href="{{ '/press/' | relative_url }}">Press &amp; Outreach</a></li>
+          <li><a href="{{ '/join/' | relative_url }}">Join Us &amp; Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">Open Science &amp; Links</h2>
+        <ul class="site-footer__links">
+          <li><a href="https://protocols.hostmicrobe.org/" target="_blank" rel="noopener noreferrer">Protocols &amp; Services</a></li>
+          <li><a href="https://microbiomedb.org/" target="_blank" rel="noopener noreferrer">MicrobiomeDB</a></li>
+          <li><a href="https://diytranscriptomics.com/" target="_blank" rel="noopener noreferrer">DIYtranscriptomics</a></li>
+          <li><a href="https://github.com/dpbisme" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://scholar.google.com/citations?user=Ii2Dh48AAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a></li>
+          <li><a href="https://twitter.com/hostmicrobe" target="_blank" rel="noopener noreferrer">X / Twitter (@hostmicrobe)</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <p>&copy; {{ site.time | date: '%Y' }} Daniel Beiting · Beiting Lab, University of Pennsylvania.</p>
+      <p><a href="https://www.vet.upenn.edu/" target="_blank" rel="noopener noreferrer">PennVet</a> · One Health Genomics &amp; Infectious Disease Research</p>
+    </div>
+  </div>
+</footer>

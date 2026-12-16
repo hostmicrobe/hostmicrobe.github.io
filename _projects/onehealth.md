@@ -1,6 +1,6 @@
 ---
 layout: project
-title: 'PennVet OneHealth Interview.'
+title: 'PennVet One Health Interview'
 date: 1 Feb 2015
 image: /assets/img/projects/onehealth.png
 screenshot: /assets/img/projects/onehealth.png
@@ -15,5 +15,7 @@ description: >
 ---
   
 
-<iframe src="https://player.vimeo.com/video/127722934?title=0&byline=0&portrait=0" width="853" height="505"  frameborder="0" allow="autoplay; fullscreen" allowfullscreen></iframe>
-<p><a href="https://vimeo.com/127722934">One Health</a> from <a href="https://vimeo.com/pennvet">Penn Vet</a> on <a href="https://vimeo.com">Vimeo</a>.</p>
+<div class="video-embed">
+  <iframe src="https://player.vimeo.com/video/127722934?title=0&byline=0&portrait=0" title="PennVet One Health Interview" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe>
+</div>
+<p><a href="https://vimeo.com/127722934" target="_blank" rel="noopener noreferrer">One Health</a> from <a href="https://vimeo.com/pennvet" target="_blank" rel="noopener noreferrer">Penn Vet</a> on Vimeo.</p>

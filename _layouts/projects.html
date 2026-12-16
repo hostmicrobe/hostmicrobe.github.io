@@ -1,31 +1,85 @@
 ---
-# Copyright (c) 2018 Florian Klampfer <https://qwtel.com/>
-layout: page
+layout: base
 ---
 
-{{ content }}
+<div class="page-shell">
+  <div class="container">
+    <header class="page-header">
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}
+        <p class="page-header__lead">{{ page.description | markdownify | remove: '<p>' | remove: '</p>' }}</p>
+      {% endif %}
+    </header>
 
-{% assign show_collection = page.show_collection | default:"projects" %}
-{% assign ordered_projects = site[show_collection] | sort:"date" | reverse %}
-{% assign nsd = site.hydejack.no_structured_data | default:site.no_structured_data %}
+    {{ content }}
 
-{% assign projects_group_by = site.data.strings.date_formats.projects_group_by | default:"%Y" %}
+    {% assign show_collection = page.show_collection | default: "projects" %}
+    {% assign items = site[show_collection] %}
 
-{% for project in ordered_projects %}
-  {% assign currentdate = project.date | date:projects_group_by %}
+    {% if page.group_by_date == false %}
+      <div class="card-grid">
+        {% for item in items %}
+          <article class="editorial-card">
+            {% if item.image %}
+              <a class="editorial-card__media" href="{{ item.url | relative_url }}">
+                <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
+              </a>
+            {% endif %}
+            <div class="editorial-card__body">
+              <h2 class="editorial-card__title">
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              </h2>
+              {% if item.caption %}
+                <p class="editorial-card__excerpt">{{ item.caption }}</p>
+              {% endif %}
+              <a class="editorial-card__cta" href="{{ item.url | relative_url }}">
+                Read research overview
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% else %}
+      {% assign ordered_items = items | sort: "date" | reverse %}
+      {% assign current_year = "" %}
+      <div class="card-grid card-grid--three">
+        {% for item in ordered_items %}
+          {% assign item_year = item.date | date: "%Y" %}
+          {% assign is_new_year = false %}
+          {% if item_year != current_year %}
+            {% assign is_new_year = true %}
+            {% assign current_year = item_year %}
+          {% endif %}
 
-  {% if currentdate != date %}
-    {% unless forloop.first %}</div>{% endunless %}
-
-    <h2 id="{{ projects_group_by | slugify }}-{{ currentdate | slugify }}">{{ currentdate }}</h2>
-    <div class="columns">
-    {% assign date = currentdate %}
-  {% endif %}
-
-  {% assign featured = page.featured | default:project.featured | default:page.big_project | default:project.big_project %}
-  <div class="column {% if featured %}column-1{% else %}column-1-2{% endif %}">
-    {% include pro/project-card.html project=project featured=featured %}
+          <article class="editorial-card{% if is_new_year %} editorial-card--year-start{% endif %}"{% if is_new_year %} id="year-{{ item_year }}"{% endif %}>
+            {% if item.image %}
+              <a class="editorial-card__media" href="{{ item.url | relative_url }}">
+                {% if is_new_year and item_year != "" %}
+                  <span class="press-year-marker">{{ item_year }}</span>
+                {% endif %}
+                <img src="{{ item.image | relative_url }}" alt="{{ item.title }}" loading="lazy" decoding="async" />
+              </a>
+            {% endif %}
+            <div class="editorial-card__body">
+              {% if is_new_year and item_year != "" and item.image == nil %}
+                <span class="press-year-marker press-year-marker--inline">{{ item_year }}</span>
+              {% endif %}
+              {% if item.date %}
+                <time class="editorial-card__meta" datetime="{{ item.date | date_to_xmlschema }}">
+                  {{ item.date | date: "%B %Y" }}
+                </time>
+              {% endif %}
+              <h2 class="editorial-card__title">
+                <a href="{{ item.url | relative_url }}">{{ item.title }}</a>
+              </h2>
+              {% if item.caption %}
+                <p class="editorial-card__excerpt">{{ item.caption }}</p>
+              {% endif %}
+            </div>
+          </article>
+        {% endfor %}
+      </div>
+    {% endif %}
   </div>
-
-  {% if forloop.last %}</div>{% endif %}
-{% endfor %}
+</div>

@@ -6,7 +6,7 @@ image: /assets/img/projects/galapagos_2022.jpg
 screenshot: /assets/img/projects/galapagos_2022.jpg
 links:
   - title: Source
-    url: https://penntoday.upenn.edu/news/social-ecology-and-community-work-galapagos?utm_source=Penn+Today+-+Newsletters&utm_campaign=e58a025845-9%2F6%2F23%3A+Gal%C3%A1pagos+summer&utm_medium=email&utm_term=0_-a88f34f16b-%5BLIST_EMAIL_ID%5D
+    url: https://penntoday.upenn.edu/news/social-ecology-and-community-work-galapagos
 caption: A profile of our ongoing collaborative One Health work with PennGlobal and the Galapagos Education Research Alliance (GERA) to engage community partners in microbiology research in the Galapagos.
 description: >
   A profile of our ongoing collaborative One Health work with PennGlobal and the Galapagos Education Research Alliance (GERA) to engage community partners in microbiology research in the Galapagos.
@@ -30,7 +30,7 @@ While GERA research pre-pandemic centered on the relationship between sea lions 
 
 “We call our research approach ‘social ecology,’” says Michael Weisberg, director of GERA and chair of the Philosophy Department in the School of Arts & Sciences, “and the idea is to really think about the whole system: human, non-human, and the abiotic environment. In Galápagos, it’s very easy to ignore the human part of the system since the wilderness areas are very well-preserved, but we think this is a mistake. If we miss the human dimensions, we won’t really understand the place.”
 
-We call our research approach ‘social ecology’ and the idea is to really think about the whole system: human, non-human, and the abiotic environment.
+> “We call our research approach ‘social ecology’ and the idea is to really think about the whole system: human, non-human, and the abiotic environment.”
 
 This was the fifth summer since 2017 Penn students went to the Galápagos and the second through Penn Global Research Institutes (PGRI). Lab manager Kelly Kennedy, who went to the Galápagos as a fourth-year Penn student in 2017, says that her time in the Peace Corps after getting her bachelor’s degree taught her to apply a pre-departure model that involves more cultural understanding, historical and political context, and language exposure. Similarly, PGRI students begin pre-departure preparation in January, go to the Galápagos in the summer, and do data analysis and follow-up work until December.
 
@@ -38,7 +38,7 @@ Ecuador established Galápagos National Park in 1959, designating 97% of the isl
 
 “People sometimes talk about the ‘Galápagos paradox,’ which is that people are coming to see something that they destroyed by coming, and people live there for a reason that their living there destroys,” Weisberg says.
 
-# ‘One Health’
+## ‘One Health’
 
 The Galápagos health projects revolve around the “One Health” approach, which Daniel Beiting of the Vet School says is the idea that public health is “more than just human health; it has to consider animal health and health of the environment.” Beiting, associate director of the Institute for Infectious and Zoonotic Diseases, has long worked on diseases that move between animals and people, and he got involved with GERA a few years ago.
 
@@ -51,7 +51,7 @@ Lal says it was exciting to conduct fieldwork in a remote place he has read abou
 
 Weisberg says they at least had a converted office to use as a makeshift lab this year, whereas last year’s setup was “a dining room table next to the pasta maker at our friend’s house.”
 
-# A research project on wildlife medicine
+## A research project on wildlife medicine
 
 Beiting also wanted to involve a veterinary student for the first time this year, which led to his second project. Recognizing the complexities and challenges of “putting hands on animals” in a protected national park, he opted to focus on ticks and other vectors of disease, such as mosquitoes and black flies.
 
@@ -65,13 +65,13 @@ Sila collected mosquitoes and ticks directly from animals, storing them to get D
 
 He says the forthcoming analysis on both projects, meaning further study of antibiotic resistance and tick distribution on the island, will drive what students do next summer. If researchers find prevalent resistance to certain antibiotics, a next step could be examining antibiotic use for both humans and farm animals on the islands.
 
-# Doing community work right
+## Doing community work right
 
 This was the second year in San Cristóbal for Enríquez, who is from mainland Ecuador. She says everything about the island feels familiar: the expressions people use, the frequency of eating plantain-based dishes, the value placed on sitting down for a meal together. Enríquez—who stayed with the same host family as Phemister-Jimenez, Gilbert, and Lal—spent the past two summers talking to community members about climate adaptation.
 
 She often worked with Wilson Castillo, a pastor who is GERA’s local project coordinator, who connected her both to locals to interview and other community members to do the interviewing—community scientists. “The goal of the whole project was to get people in the community involved in every single step of the scientific process,” Enríquez says. They helped identify the right questions to ask, and she then trained them on the protocol for asking questions.
 
-One of the major successes and things I found so fascinating about the work we did, beyond the antibiotic resistance itself, is the fact we were able to do it on a remote island without a lab.
+> “One of the major successes and things I found so fascinating about the work we did, beyond the antibiotic resistance itself, is the fact we were able to do it on a remote island without a lab.”
 
 Enríquez would settle into people’s living rooms to ask about the effects of the last heavy rainfall event or hot season they remembered, such as whether streets were accessible or they experienced any health issues, and about their desired interventions.
 
