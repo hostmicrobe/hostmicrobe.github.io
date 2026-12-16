@@ -3,7 +3,7 @@ layout: project
 title: 'Transcriptional control of immunity and inflammation'
 image: /assets/img/projects/network1.png
 screenshot: /assets/img/projects/network1.png
-caption: We use single-cell and bulk-cell RNA sequencing to study gene expression in tissues and cells during infection.
+caption: We use single-cell, spatial, and bulk-cell RNA sequencing to study gene expression in tissues and cells during infection.
 description: >
   One of the original [EnrichmentMap](https://www.baderlab.org/Software/EnrichmentMap) analyses we used to find pathways that were unique and shared between inflamed skin from patients with cutaneous leishmaniasis, versus psoriasis patients (See paper [here](https://doi.org/10.1038/jid.2014.305))
 # accent_color: '#4fb1ba'
