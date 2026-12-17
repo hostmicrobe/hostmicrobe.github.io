@@ -47,6 +47,8 @@
       links:
         - label: "PDF"
           url: "/pubs/GutPath_2026.pdf"
+        - label: "Research Brief"
+          url: "/pubs/GutPath_researchBrief.pdf"
     - title: "Human wastewater contamination drives the emergence of novel multidrug resistant bacteria in the Galapagos marine ecosystem."
       url: "https://doi.org/10.1038/s41467-026-74899-9"
       doi: "10.1038/s41467-026-74899-9"

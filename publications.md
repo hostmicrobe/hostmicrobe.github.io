@@ -59,18 +59,16 @@ description: >
               {% endif %}
               <div class="featured-pub-card__actions">
                 {% for lnk in pub.links %}
-                  {% if lnk.label == "PDF" %}
-                    {% assign is_ext = false %}
-                    {% if lnk.url contains 'http://' or lnk.url contains 'https://' %}
-                      {% assign is_ext = true %}
-                    {% endif %}
-                    <a
-                      class="pub-pill pub-pill--primary"
-                      href="{% if is_ext %}{{ lnk.url }}{% else %}{{ lnk.url | relative_url }}{% endif %}"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >PDF</a>
+                  {% assign is_ext = false %}
+                  {% if lnk.url contains 'http://' or lnk.url contains 'https://' %}
+                    {% assign is_ext = true %}
                   {% endif %}
+                  <a
+                    class="pub-pill{% if lnk.label == 'PDF' %} pub-pill--primary{% endif %}"
+                    href="{% if is_ext %}{{ lnk.url }}{% else %}{{ lnk.url | relative_url }}{% endif %}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ lnk.label }}</a>
                 {% endfor %}
                 {% if pub.doi %}
                   <a
