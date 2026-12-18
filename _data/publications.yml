@@ -16,8 +16,13 @@
 - year: "2026"
   items:
     - title: "Testis somatic cell gene regulatory networks underlie dramatic feedback responses to the depletion of male germ cells."
+      url: "https://doi.org/10.1126/sciadv.aed7154"
+      doi: "10.1126/sciadv.aed7154"
       authors: "Whelan EC, Swain JJ, Rotolo A, Sussman JH, Guo M, Leu AN, Smith D, Avarbock MR, Yokomizo R, Yang F, Krespen E, Beiting DP, Sasaki K, Brinster RL"
-      journal: "Accepted at Science Advances. November 29 2029"
+      journal: "Science Advances. December 19 2026"
+      links:
+        - label: "PDF"
+          url: "/pubs/Eoin_ScienceAdvances_2026.pdf"
     - title: "SPTBN2 promotes an immunosuppressive tumor microenvironment and cross-resistance to anti-cancer therapies."
       authors: "Bui QT, Basavaraja R, Dhamdhere MR, Holczbauer A, Paruzzo L, Guruprasad P, Scaglione M, Tang Y, Sun Y, Beiting DP, Nash EK, Hossein F, Spruce LA, Wang A, Tan K, Guo W, Conn CS, Fan Y, Koumenis C, Spiegelman VS, Rui H, Diehl JA, Atherton MJ, Stanger BZ, Bailis W, Ruella M, Fuchs SY"
       journal: "Accepted at Cell Reports Medicine. November 29 2029"
