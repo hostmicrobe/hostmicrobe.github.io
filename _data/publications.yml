@@ -7,6 +7,7 @@
       doi: "10.64898/2026.07.02.26356561"
       authors: "Hanze Villavicencio K, Tanes C, Malekshahi C, Cutillo C, Knoll MD, Prosperi C, Kalaycioglu M, Harris M, Utz PJ, Mattei L, Beiting DP*"
       featured: true
+      cover: "/pubs/covers/pneumonia.jpg"
       summary: "Profiling respiratory microbiomes and blood immunity in 459 children in Mali, we found that pediatric pneumonia disrupts normal breastfeeding-shaped airway microbiome development. Fatal disease was linked to both airway dysbiosis and age-specific immune gaps—including low maternal antibodies, weak anti-RSV responses, and persistent cytokine autoantibodies."
     - title: "A Wildlife Health Outbreak Response Table-top Exercise for Pandemic Preparedness Planning."
       url: "https://doi.org/10.1101/2025.04.01.646690"
@@ -48,6 +49,7 @@
       authors: "Hart A, Merolle M, Howard C, Haskins BE, Cohn IS, Bobba S, Xiao R, Yang Y, Cadwell K, Ma J, Yano H, Hou X, Wallbank BA, Cutillo D, The MIST Consortium, Ivanov II, Striepen B, Shin S, Brodsky IE, Artis D, Hunter CA, Beiting DP*"
       journal: "Nature Immunology. October 7 2026"
       featured: true
+      cover: "/pubs/covers/natimm.jpg"
       summary: "Introduces GutPath, a single-cell atlas of over 500,000 intestinal cells mapping 91 cell states across diverse gut infections. The resource reveals how different pathogens distinctly reprogram intestinal lining cells, including a previously unrecognized enterocyte state tied to bacterial load and tissue damage."
       links:
         - label: "PDF"
@@ -60,6 +62,7 @@
       authors: "Lal A, Riopelle JC, Villarin K, Mathur M, Enriquez L, Xiao R, Phemister-jimenez N, Gilbert K, Cole SD, Tilyou M, Kennedy KP, Vaca E, Castillo W, Weisberg M, Mattei LM*, Beiting DP*"
       journal: "Nature Communications. August 4 2026"
       featured: true
+      cover: "/pubs/covers/natcomm.jpg"
       summary: "Using a portable mobile sequencing lab on San Cristóbal Island in the Galápagos, we showed that untreated human wastewater drives spikes in antibiotic-resistant bacteria in coastal waters, with over 40% of Enterobacteriaceae near outfalls proving multidrug-resistant. Long-read genome assembly revealed rapid plasmid reshuffling that accelerates the emergence of novel resistance on the island."
       links:
         - label: "PDF"
@@ -186,6 +189,7 @@
       authors: "Bazant W, Blevins AS, Crouch K*, Beiting DP*."
       journal: "Microbiome. April 10 2023."
       featured: true
+      cover: "/pubs/covers/corral_2023.jpg"
       summary: "Presents CORRAL, an automated bioinformatics tool that uncovers fungi and protists hidden inside bacteria-dominated metagenomic datasets—even novel strains missing from reference databases. Deployed across MicrobiomeDB.org, it provides a continuously updated atlas of microbial eukaryotes across human body sites."
       links:
         - label: "PDF"
@@ -196,6 +200,7 @@
       authors: "Pilling OA, Grace CA, Reis-Cunha JL, Berry ASF, Mitchell MW, Yu JA, Malekshahi C, Krespan E, Go CK, Lombana C, Song YS, Amorim CF, Lago AS, Carvalho LP, Carvalho EM, Brisson D, Scott P, Jeffares DC, Beiting DP."
       journal: "PLOS Pathogens. March 20 2023."
       featured: true
+      cover: "/pubs/covers/plos_pathogens_2023.jpg"
       summary: "Applies selective whole-genome amplification to sequence Leishmania braziliensis genomes directly from patient skin biopsies in Brazil without culturing the parasite. This culture-free approach uncovered broad genetic diversity across South America and pinpointed parasite mutations unique to regions with high drug-treatment failure."
       links:
         - label: "PDF"
@@ -329,6 +334,7 @@
       authors: "Berry ASF, Pierdon MK, Misic AM, Sullivan MC, O’Brien K, Chen Y, Murray SJ, Ramharack LA, Baldassano RN, Parsons RN, Beiting DP."
       journal: "Microbiome. June 27 2021."
       featured: true
+      cover: "/pubs/covers/pregnancy_2021.jpg"
       summary: "Using a controlled swine model, we showed that the maternal gut microbiome remodels predictably during pregnancy—and shifts more rapidly with each prior pregnancy. A mother's reproductive history also shapes which beneficial early-life bacteria, including Akkermansia muciniphila, colonize her newborn offspring."
       links:
         - label: "PDF"
@@ -366,6 +372,7 @@
       authors: "Berry ASF, Johnson K, Martins R, Sullivan MC, Amorim CF, Putre A, Scott A, Wang S, Lindsay B, Baldassano R, Nolan TJ, Beiting DP."
       journal: "mSphere. Aug 05 2020."
       featured: true
+      cover: "/pubs/covers/giardia_2020.jpg"
       summary: "Combining a cohort of naturally infected dogs with large-scale human field data on MicrobiomeDB, we found that Giardia consistently reshapes the gut microbiome across species. Surprisingly, infection was tied to fewer potential pathobionts and more Prevotella, offering clues to why many Giardia infections cause no symptoms."
       links:
         - label: "PDF"
@@ -410,6 +417,7 @@
       authors: "Amorim CF"
       journal: "Science Translational Medicine. Nov 20; 2019."
       featured: true
+      cover: "/pubs/covers/stm_2019.jpg"
       summary: "Dual RNA sequencing of skin biopsies from patients in Brazil showed that parasite load drives highly variable inflammatory T-cell and IL-1β responses tied to standard drug failure. Measuring just three host genes (GNLY, IL1B, IFNG) alongside parasite load predicted treatment failure before therapy began, pointing toward precision diagnostics and host-directed care."
       links:
         - label: "PDF"

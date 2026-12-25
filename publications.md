@@ -32,52 +32,74 @@ description: >
       {% for pub in group.items %}
         {% if pub.featured %}
           {% assign first_author = pub.authors | split: "," | first | remove: "*" | strip %}
+          {% assign pub_link = pub.url %}
+          {% for lnk in pub.links %}
+            {% if lnk.label == 'PDF' and lnk.url contains '/pubs/' %}
+              {% assign pub_link = lnk.url %}
+            {% endif %}
+          {% endfor %}
+          {% assign pub_link_ext = false %}
+          {% if pub_link contains 'http://' or pub_link contains 'https://' %}
+            {% assign pub_link_ext = true %}
+          {% endif %}
           <article class="featured-pub-card">
-            <div class="featured-pub-card__meta">
-              <span class="featured-pub-card__year">{{ group.year }}</span>
-              {% if pub.journal %}
-                <span class="featured-pub-card__sep" aria-hidden="true">&middot;</span>
-                <span class="featured-pub-card__journal">{{ pub.journal | split: "." | first }}</span>
-              {% endif %}
-            </div>
-
-            <h3 class="featured-pub-card__title">
-              {% if pub.url %}
-                <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
-              {% else %}
-                {{ pub.title }}
-              {% endif %}
-            </h3>
-
-            {% if pub.summary %}
-              <p class="featured-pub-card__summary">{{ pub.summary }}</p>
+            {% if pub.cover %}
+              <div class="featured-pub-card__cover">
+                <img src="{{ pub.cover | relative_url }}" alt="" loading="lazy" decoding="async" />
+              </div>
             {% endif %}
 
-            <div class="featured-pub-card__footer">
-              {% if first_author != "" %}
-                <span class="featured-pub-card__author">{{ first_author }} et al.</span>
-              {% endif %}
-              <div class="featured-pub-card__actions">
-                {% for lnk in pub.links %}
-                  {% assign is_ext = false %}
-                  {% if lnk.url contains 'http://' or lnk.url contains 'https://' %}
-                    {% assign is_ext = true %}
-                  {% endif %}
-                  <a
-                    class="pub-pill{% if lnk.label == 'PDF' %} pub-pill--primary{% endif %}"
-                    href="{% if is_ext %}{{ lnk.url }}{% else %}{{ lnk.url | relative_url }}{% endif %}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >{{ lnk.label }}</a>
-                {% endfor %}
-                {% if pub.doi %}
-                  <a
-                    class="pub-pill"
-                    href="https://doi.org/{{ pub.doi }}"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >DOI</a>
+            <div class="featured-pub-card__body">
+              <div class="featured-pub-card__meta">
+                <span class="featured-pub-card__year">{{ group.year }}</span>
+                {% if pub.journal %}
+                  <span class="featured-pub-card__sep" aria-hidden="true">&middot;</span>
+                  <span class="featured-pub-card__journal">{{ pub.journal | split: "." | first }}</span>
                 {% endif %}
+              </div>
+
+              <h3 class="featured-pub-card__title">
+                {% if pub_link %}
+                  <a
+                    href="{% if pub_link_ext %}{{ pub_link }}{% else %}{{ pub_link | relative_url }}{% endif %}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ pub.title }}</a>
+                {% else %}
+                  {{ pub.title }}
+                {% endif %}
+              </h3>
+
+              {% if pub.summary %}
+                <p class="featured-pub-card__summary">{{ pub.summary }}</p>
+              {% endif %}
+
+              <div class="featured-pub-card__footer">
+                {% if first_author != "" %}
+                  <span class="featured-pub-card__author">{{ first_author }} et al.</span>
+                {% endif %}
+                <div class="featured-pub-card__actions">
+                  {% for lnk in pub.links %}
+                    {% assign is_ext = false %}
+                    {% if lnk.url contains 'http://' or lnk.url contains 'https://' %}
+                      {% assign is_ext = true %}
+                    {% endif %}
+                    <a
+                      class="pub-pill{% if lnk.label == 'PDF' %} pub-pill--primary{% endif %}"
+                      href="{% if is_ext %}{{ lnk.url }}{% else %}{{ lnk.url | relative_url }}{% endif %}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >{{ lnk.label }}</a>
+                  {% endfor %}
+                  {% if pub.doi %}
+                    <a
+                      class="pub-pill"
+                      href="https://doi.org/{{ pub.doi }}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >DOI</a>
+                  {% endif %}
+                </div>
               </div>
             </div>
           </article>
@@ -147,11 +169,25 @@ description: >
       <div class="pub-year-section__items">
         {% for pub in group.items %}
           {% capture search_blob %}{{ group.year }} {{ pub.title }} {{ pub.authors }} {{ pub.journal }}{% endcapture %}
+          {% assign pub_link = pub.url %}
+          {% for lnk in pub.links %}
+            {% if lnk.label == 'PDF' and lnk.url contains '/pubs/' %}
+              {% assign pub_link = lnk.url %}
+            {% endif %}
+          {% endfor %}
+          {% assign pub_link_ext = false %}
+          {% if pub_link contains 'http://' or pub_link contains 'https://' %}
+            {% assign pub_link_ext = true %}
+          {% endif %}
           <article class="pub-entry" data-search="{{ search_blob | downcase | escape }}">
             <div class="pub-entry__main">
               <h3 class="pub-entry__title">
-                {% if pub.url %}
-                  <a href="{{ pub.url }}" target="_blank" rel="noopener noreferrer">{{ pub.title }}</a>
+                {% if pub_link %}
+                  <a
+                    href="{% if pub_link_ext %}{{ pub_link }}{% else %}{{ pub_link | relative_url }}{% endif %}"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >{{ pub.title }}</a>
                 {% else %}
                   {{ pub.title }}
                 {% endif %}

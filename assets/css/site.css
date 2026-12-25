@@ -1387,10 +1387,10 @@ p {
 .featured-pub-card {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  padding: 1.4rem 1.5rem;
   box-shadow: var(--shadow-sm);
   transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
 }
@@ -1399,6 +1399,36 @@ p {
   transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--border-strong);
+}
+
+.featured-pub-card__cover {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 260px;
+  padding: 0.85rem 1rem;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--surface-subtle), var(--surface));
+  border-bottom: 1px solid var(--border);
+}
+
+.featured-pub-card__cover img {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 2px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.12));
+}
+
+.featured-pub-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.4rem 1.5rem;
 }
 
 .featured-pub-card__meta {
